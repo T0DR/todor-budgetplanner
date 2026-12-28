@@ -519,7 +519,7 @@ input[type=checkbox] {width:17px; height:17px; accent-color:var(--green); flex:n
 <div id="print"></div>
 <script>
 'use strict';
-// Absolute Startadresse, damit auch Unterverzeichnisse auf GitHub Pages funktionieren.
+// Die absolute Startadresse unterstützt Unterverzeichnisse.
 if (location.protocol==='https:' || location.protocol==='http:') {
   const manifest={
     name:'Budgetplaner', short_name:'Budgetplaner', lang:'de-DE',
@@ -706,24 +706,9 @@ function parseMoney(value) {
 function makeItem(name,cents,interval,month,notes='',active=true) {
   return {id:uid(),name,cents,interval,month,notes,active};
 }
-function initial(examples) {
-  const month=nowMonth(),plan=emptyPlan(examples?'Wohnung':'Szenario 1');
+function initial() {
+  const month=nowMonth(),plan=emptyPlan('Szenario 1');
   const groups=Object.entries(fixed).map(([id,[name,kind]])=>({id,name,kind,collapsed:false,items:[]}));
-  if(examples) {
-    const rows={
-      income:[['EKBO',550],['DRV',350],['Kindergeld',250]],
-      costs:[['Handy',11],['Kfz-Steuer',4],['ADAC',2]],
-      subs:[['Amazon',5],['F-Guru',5],['Proton',46,'year'],['Crunchy',20,'year']],
-      insurance:[['Autoversicherung',65],['Gitarrenversicherung',7],['Unfallversicherung',15],['Reiseversicherung',1]],
-      study:[['Semestergebühren',377,'half']],
-      future:[['Internet',25],['Strom',30],['GEZ',10],['Wasser',40]]
-    };
-    for(const [id,list] of Object.entries(rows)) {
-      const items=list.map(([name,amount,interval])=>makeItem(name,amount*100,interval||fixed[id][4],month));
-      if(id==='future') plan.extra.future=items;
-      else byId(groups,id).items=items;
-    }
-  }
   return {version:1,month,groups,plans:[plan],selected:plan.id,preview:true,theme:'system',sidebarClosed:false};
 }
 const fields=['name','cents','interval','month','notes','active'];
@@ -792,11 +777,11 @@ function validate(input) {
 let state,saveIssue='',blocked=false;
 try {
   const saved=localStorage.getItem(KEY);
-  state=saved===null ? initial(true) : validate(JSON.parse(saved));
+  state=saved===null ? initial() : validate(JSON.parse(saved));
 } catch {
   blocked=true;
   saveIssue='Der lokale Speicher ist gesperrt oder die gespeicherten Daten sind nicht lesbar. Änderungen bleiben vorerst nur in diesem Tab. Sichere sie als JSON. Mit einem Import oder Zurücksetzen kannst du den Speicher neu initialisieren.';
-  state=initial(true);
+  state=initial();
 }
 let view='home', filters=blankFilter(), query='', undoStack=[], popAnchor=null, toastTimer, selectedYear;
 const selectedPlan=()=>byId(state.plans,state.selected);
@@ -1455,7 +1440,7 @@ function dataDialog() {
     <div>${item('import','upload','JSON importieren')}${exportChoices()}</div>
     <p class="small">CSV, Markdown und Druck enthalten alle Einträge der gewählten Ansicht, auch ausgeblendete. Im Vergleich werden alle Szenarien ausgegeben.</p>
     ${rule}
-    <div>${item('undo','undo','Letzte Löschung rückgängig machen',undoStack.length?'':'disabled')}${item('examples','copy','Beispieldaten laden')}${item('reset','trash','Alle Daten zurücksetzen','','danger')}</div>`);
+    <div>${item('undo','undo','Letzte Löschung rückgängig machen',undoStack.length?'':'disabled')}${item('reset','trash','Alle Daten zurücksetzen','','danger')}</div>`);
 }
 function settingsDialog() {
   modal('Einstellungen',`
@@ -1663,11 +1648,10 @@ document.addEventListener('click',e=>{
     case 'csv':exportCSV();break;
     case 'md':exportMarkdown();break;
     case 'print':preparePrint();window.print();break;
-    case 'reset':case 'examples':{
-      const examples=action==='examples';
-      confirmAction(examples?'Beispieldaten laden?':'Alle Daten zurücksetzen?',
-        'Alle Einträge, Szenarien und Einstellungen werden '+(examples?'durch die Beispieldaten ersetzt.':'unwiderruflich gelöscht.')+' Sichere deine Daten vorher als JSON.',
-        examples?'Ersetzen':'Alles löschen',()=>replaceData(initial(examples),examples?'Beispieldaten geladen':'Daten zurückgesetzt'));break;
+    case 'reset':{
+      confirmAction('Alle Daten zurücksetzen?',
+        'Alle Einträge, Szenarien und Einstellungen werden unwiderruflich gelöscht. Sichere deine Daten vorher als JSON.',
+        'Alles löschen',()=>replaceData(initial(),'Daten zurückgesetzt'));break;
     }
   }
 });
