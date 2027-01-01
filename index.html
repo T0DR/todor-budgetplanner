@@ -150,7 +150,7 @@
     [aria-expanded="false"] .chevron .icon {transform:rotate(-90deg)}
     .entry-list {border-top:1px solid var(--line); animation:appear .17s ease-out}
     .entry {width:100%; display:flex; justify-content:flex-start; min-height:50px; border-radius:0; gap:15px; position:relative; font-size:16px; text-align:left}
-    .entry+.entry:before,.add-inline:before {content:""; position:absolute; top:0; left:61px; right:0; border-top:1px solid var(--line)}
+    .entry+.entry:before {content:""; position:absolute; top:0; left:61px; right:0; border-top:1px solid var(--line)}
     .entry::after {content:""; position:absolute; inset:3px -9px; pointer-events:none; border-radius:11px}
     .item-icon {width:46px; display:flex; justify-content:center; flex:none; color:var(--sub)}
     .item-icon .icon {width:20px; height:20px; stroke-width:1.7}
@@ -158,20 +158,48 @@
     .entry .money {font-weight:500; letter-spacing:-.014em}
     .more {display:grid; place-items:center; color:var(--sub); width:30px; margin:0 -4px 0 9px}
     .more .icon {width:21px; height:21px}
-    .add-inline {position:relative; min-height:53px; width:100%; justify-content:flex-start; border-radius:0; font-size:15px; gap:15px}
+    .entry .money {text-align:right}
+    .entry small {display:block; font-size:13px; font-weight:400; color:var(--sub); margin-top:3px; white-space:normal; overflow-wrap:anywhere}
+    .list-controls {display:flex; align-items:center; justify-content:space-between; gap:8px}
+    .list-controls:not(:first-child) {border-top:1px solid var(--line)}
+    .add-inline {min-height:53px; justify-content:flex-start; font-size:15px; gap:15px}
     .add-inline .item-icon {color:inherit}
     .add-inline .icon {stroke-width:2.1}
-    .add-inline:first-child:before {display:none}
+    .add-folder {color:var(--control); min-height:44px}
+    .add-folder .icon {width:18px}
+    .folder:not(:first-child) {border-top:1px solid var(--line)}
+    .folder-head {display:flex; align-items:center}
+    .folder-toggle {flex:1; min-width:0; justify-content:flex-start; text-align:left; gap:15px; min-height:55px; font-weight:600; padding:9px 0}
+    .folder-toggle .item-icon {color:var(--fg)}
+    .folder-toggle .item-icon .icon {fill:var(--tint)}
+    .folder-name {flex:1; min-width:0; overflow-wrap:anywhere}
+    .folder-name .icon {margin-left:7px; color:var(--sub); vertical-align:middle; transition:transform .18s ease}
+    [aria-expanded=false] .folder-name .icon {transform:rotate(-90deg)}
+    .folder-head .circle {width:40px; height:40px; color:var(--control)}
+    .folder-head [data-new] {margin-left:12px; color:var(--accent)}
+    .folder-head [data-manage] {margin-right:-9px}
+    .folder-items {margin-left:23px; padding-left:20px; border-left:2px solid var(--tint); margin-bottom:9px}
+    .folder-items .entry {min-height:45px}
+    .folder-items .entry:first-child {border-top:1px solid var(--line)}
+    .empty-group {min-height:42px}
     .sample {font-size:14px; text-align:center; margin-top:18px; color:var(--sub)}
     .sample .link {margin-left:8px}
     /* Inline-Bearbeitung */
-    .editor {padding:13px 0; display:grid; grid-template-columns:minmax(0,1fr) minmax(150px,22%) 165px auto; gap:10px; align-items:center; border-block:1px solid var(--line); margin-block:-1px 0; scroll-margin-block:16px}
-    .editor .with-unit {min-width:0}
+    .editor {padding:16px 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 16px; align-items:end;
+      border-block:1px solid var(--line); margin-block:-1px; scroll-margin-block:16px}
+    .editor>label {min-width:0; font-size:13px; font-weight:500; color:var(--sub)}
+    .editor input,.editor select {margin-top:4px; color:var(--ink); font-weight:400}
+    .editor .with-unit {margin-top:4px}
+    .editor .with-unit input {margin-top:0; text-align:left}
+    .editor .new-folder-field {grid-column:1/-1}
+    .income-editor .folder-field,.income-editor .period-field,.income-editor .monthly-preview {display:none}
+    .monthly-preview {display:flex; flex-direction:column; justify-content:center; min-height:47px; font-size:13px; gap:2px; color:var(--sub); padding-left:4px}
+    .monthly-preview strong {color:var(--ink); font-size:16px; letter-spacing:-.02em; overflow-wrap:anywhere}
     .with-unit {position:relative; display:block}
     .with-unit input {padding-right:30px; text-align:right; font-variant-numeric:tabular-nums}
     .unit {position:absolute; right:12px; top:50%; transform:translateY(-50%); color:var(--sub); pointer-events:none}
-    .edit-controls {display:flex; gap:4px; justify-content:flex-end}
-    .edit-controls .primary {color:#fff}
+    .edit-controls {display:flex; gap:8px; justify-content:flex-end; grid-column:1/-1; margin-top:3px; align-items:center}
+    .edit-controls .negative {margin-right:auto}
     .error,.notice {color:var(--danger); font-size:14px; grid-column:1/-1; font-weight:500}
     .error:empty,.notice:empty {display:none}
     .notice {background:var(--red-tint); padding:14px; border-radius:14px; margin-bottom:16px}
@@ -193,6 +221,14 @@
     .dialog-content label input {margin-top:5px}
     .dialog-content form .error {margin-top:10px}
     .dialog-content form>input {margin:0 0 12px}
+    .members {border:0; padding:0; margin:17px 0 0; min-width:0}
+    .members legend {padding:0 0 8px; font-size:14px; color:var(--sub)}
+    .dialog-content .members label.member {display:flex; align-items:center; gap:11px; margin:0; min-height:47px; cursor:pointer; padding:8px 0; font-weight:400}
+    .member+.member {border-top:1px solid var(--line)}
+    .member span:nth-child(2) {flex:1; overflow-wrap:anywhere}
+    .member small {display:block; color:var(--sub); font-size:12px}
+    .dialog-content .members input[type="checkbox"] {width:18px; height:18px; min-height:0; flex:none; margin:0; accent-color:var(--primary)}
+    .selection-sum {display:flex; justify-content:space-between; padding:12px 14px 0; font-weight:600; font-size:15px}
     .dialog-content .bar {height:10px; margin:8px 0 16px}
     .dialog-footer {display:flex; justify-content:flex-end; align-items:center; gap:10px; margin-top:23px}
     .dialog-footer .link {margin-right:auto; text-align:left}
@@ -267,7 +303,7 @@
       .legend .short {display:inline}
       .nav {grid-template-columns:1fr minmax(0,43%) 1fr}
       .tools {gap:7px}
-      .editor {grid-template-columns:minmax(0,1fr) 205px 152px auto; gap:7px}
+      .editor {gap:11px}
       .money-long .pig {width:210px}
 
     }
@@ -298,7 +334,10 @@
       .category-title {font-size:18px}
       .remainder {flex-basis:135px}
       .chevron,.more {margin-left:0}
-      .editor {grid-template-columns:minmax(0,1fr) minmax(135px,32%); gap:10px}
+      .editor {grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+      .editor .name-field,.editor .monthly-preview {grid-column:1/-1}
+      .monthly-preview {flex-direction:row; min-height:38px; flex-wrap:wrap; gap:5px 10px; padding:8px 12px; justify-content:space-between; align-items:center; border-radius:11px; background:var(--hover)}
+      .monthly-preview strong {font-size:14px}
       .money-long .balance {flex-direction:column; gap:6px; align-items:flex-start}
       .money-long .balance>span+span {padding:0; border:none}
       .money-long #total {font-size:36px}
@@ -357,17 +396,28 @@
       .remainder {grid-column:1/-1; gap:12px; font-size:13px; flex-direction:row-reverse; align-items:center}
       .track {flex:1; height:5px}
       .entry {min-height:48px; font-size:15px; gap:10px}
-      .entry+.entry:before,.add-inline:before {left:42px}
+      .entry+.entry:before {left:42px}
       .more {width:23px}
       .item-icon {width:32px}
       .item-icon .icon {height:18px; width:18px}
       .add-inline {min-height:48px; font-size:14px; gap:10px}
-      .editor {grid-template-columns:minmax(0,1fr) auto; gap:8px}
-      .editor .name-field,.editor select {grid-column:1/-1}
-      .editor .edit-controls {gap:5px}
+      .entry small {font-size:12px}
+      .add-folder {font-size:13px; gap:5px}
+      .folder-toggle {font-size:15px; gap:8px; min-height:49px}
+      .folder-name .icon {width:14px; margin-left:3px}
+      .folder-head .circle {width:35px; height:42px}
+      .folder-head [data-new] {margin-left:3px}
+      .folder-items {margin-left:11px; padding-left:6px; margin-bottom:5px}
+      .folder-items .editor {margin-left:-19px; background:var(--surface)}
+      .editor {gap:9px}
+      .editor .category-field,.editor .folder-field,.income-editor .price-field {grid-column:1/-1}
+      .editor input,.editor select {padding-inline:8px}
+      .editor .with-unit input {padding-right:25px}
+      .editor .edit-controls {gap:6px}
+      .edit-controls .pill {padding:0 12px; font-size:14px; min-height:42px}
       .edit-controls .circle {width:42px; height:42px; background:var(--soft)}
-      .edit-controls .circle.primary {background:var(--primary)}
-      .edit-controls .negative {margin-right:auto}
+      .money-long .folder-toggle {flex-wrap:wrap}
+      .money-long .folder-toggle .money {font-size:13px}
       dialog,dialog.wide {width:100%; margin:auto 0 0; max-height:90vh; max-height:90dvh; border-radius:24px 24px 0 0; padding-bottom:env(safe-area-inset-bottom)}
       .dialog-head {padding:18px 18px 12px 20px}
       .dialog-content {padding:5px 20px 24px}
@@ -385,6 +435,15 @@
       .money-long .entry .money {font-size:13px}
     }
     @media (max-width:390px) {
+      .list-controls .link {font-size:13px; gap:4px}
+      .add-inline .item-icon {width:24px}
+      .add-folder .icon {width:16px}
+      .folder-toggle {font-size:14px; gap:5px}
+      .folder-toggle .item-icon {width:22px}
+      .folder-toggle .money {font-size:13px}
+      .folder-head .circle {width:33px}
+      .edit-controls .pill {padding-inline:10px}
+      .edit-controls .pill .icon {display:none}
       .hero {padding-inline:15px}
       .legend {gap:6px; padding-right:35px}
       .legend .legend-item {font-size:12px; column-gap:4px}
@@ -397,6 +456,9 @@
       .pig {width:33vw; top:15px}
     }
     @media (max-width:360px) {
+      .editor .price-field,.editor .period-field {grid-column:1/-1}
+      .folder-toggle {flex-wrap:wrap}
+      .folder-name {min-width:85px}
       :root {--pad:12px}
       .wrap {width:calc(100% - 20px)}
       .section-bar h2 {font-size:18px}
@@ -418,16 +480,19 @@
     @media print {
       @page {size:auto; margin:15mm}
       :root {color-scheme:light; --ink:#141414!important; --sub:#464646!important; --body:#222!important; --positive:#125937!important; --danger:#a61c1c!important; --line:#bbb!important}
-      body {font:10.5pt/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; background:white; color:#111; overflow:visible!important}
+      body {font:10.5pt/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; background:white; color:#111; overflow:visible!important}
       body>*:not(#printout),dialog[open],dialog::backdrop {display:none!important}
       #printout {display:block; overflow-wrap:anywhere}
       #printout h1 {font-size:20pt; line-height:1.25}
-      #printout h2 {font-size:13pt; margin-top:14pt; break-after:avoid}
+      #printout h2 {font-size:13pt; margin-top:11pt; break-after:avoid}
+      #printout h2 small {color:var(--sub); font-size:10pt; font-weight:400}
+      #printout .print-group {break-after:avoid}
+      #printout td.print-member {padding-left:12pt}
       #printout .totals {font-size:11pt; margin:8pt 0 14pt}
       #printout .totals>div {padding:3pt 0; margin:0}
       #printout table {width:100%; border-collapse:collapse; font:inherit}
       #printout tr {break-inside:avoid}
-      #printout td,#printout th {padding:4pt 0; border-bottom:.5pt solid #ddd; text-align:right}
+      #printout td,#printout th {padding:2pt 0; border-bottom:.5pt solid #ddd; text-align:right}
       #printout td:first-child,#printout th:first-child {text-align:left}
       #printout .summary {break-inside:avoid}
       #printout .money {white-space:normal}
@@ -533,6 +598,9 @@
       ticket:'M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Zm12 0v2m0 4v2m0 4v2',
       food:'M4 3v6q0 3 3 3t3-3V3M7 3v18m12 0V3q-5 3-5 10h5',
       repeat:'m16 2 4 4-4 4M4 11V9q0-3 3-3h13M8 22l-4-4 4-4m12-1v2q0 3-3 3H4',
+      folder:'M2 6q0-2 2-2h5l2 2h9q2 0 2 2v10q0 2-2 2H4q-2 0-2-2ZM2 9h20',
+      folderPlus:'M2 6q0-2 2-2h5l2 2h9q2 0 2 2v10q0 2-2 2H4q-2 0-2-2ZM12 10v7m-3.5-3.5h7',
+      study:'m2 9 10-5 10 5-10 5ZM6 11v6q6 5 12 0v-6m4-2v7',
       plane:'m3 14 7-4V4a2 2 0 0 1 4 0v6l7 4v2l-7-2v4l2.5 2v1.5L12 21l-4.5.5V20l2.5-2v-4l-7 2Z',
       target:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Zm-5 0a5 5 0 1 1-10 0 5 5 0 0 1 10 0Zm-5 0h.01',
       tag:'M3 4a1 1 0 0 1 1-1h8l9 9a1.5 1.5 0 0 1 0 2l-7 7a1.5 1.5 0 0 1-2 0l-9-9ZM8 8h.1',
@@ -558,6 +626,7 @@
         [/mobilität|auto|öpnv|benzin|bahn|ticket/i,'car'], [/versicherung|notgrosch/i,'shield'],
         [/strom|gas|energie|heizung/i,'bolt'], [/internet|mobilfunk|handy/i,'wifi'],
         [/restaurant|essen|café/i,'food'], [/abonn|abo|streaming/i,'repeat'], [/urlaub|reise/i,'plane'],
+        [/semester|studium|universität|hochschule/i,'study'],
         [/freizeit|kino|hobb|unterhaltung/i,'ticket'], [/rücklag|spar|ziel/i,'target']
       ].find(([re]) => re.test(label));
       return group==='income' ? 'income' : match?.[1] || 'tag';
@@ -570,6 +639,17 @@
     const STORAGE_KEY = 'budget.503020.v1';
     const MAX_CENTS = 99999999999;
     const MAX_BYTES = 2000000;
+    // cents ist der Originalbetrag pro Zahlung. Für alle Summen wird je Posten
+    // einmal auf den nächsten Cent gerundet (ab einem halben Cent aufwärts).
+    const periods = {
+      monthly:    {label:'Monatlich',     perYear:12, formula:''},
+      weekly:     {label:'Wöchentlich',   perYear:52, formula:'× 52 ÷ 12'},
+      quarterly:  {label:'Alle 3 Monate', perYear:4,  formula:'÷ 3'},
+      semiannual: {label:'Halbjährlich', perYear:2,  formula:'÷ 6'},
+      annual:     {label:'Jährlich',      perYear:1,  formula:'÷ 12'}
+    };
+    const monthlyCents = ({cents,period='monthly'}) => Math.floor((cents*periods[period].perYear+6)/12);
+    const folderKey = name => name.normalize('NFC').toLocaleLowerCase('de-DE');
     const euro = new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
     const decimal = new Intl.NumberFormat('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
     const percent = new Intl.NumberFormat('de-DE',{maximumFractionDigits:2});
@@ -598,18 +678,22 @@
       return Number.isSafeInteger(n) && n<=MAX_CENTS ? n : null;
     }
     function blank(month) {
-      return {id:id(),month,name:'',ratios:[50,30,20],entries:[],example:false};
+      return {id:id(),month,name:'',ratios:[50,30,20],entries:[],folders:[],example:false};
     }
     function initialState() {
       const b = blank(dateKey(new Date()));
       b.example = true;
+      const subscriptions = id();
+      b.folders.push({id:subscriptions,group:'wants',name:'Abonnements'});
       b.entries = [
         ['income','Gehalt',320000],['income','Nebenjob',30000],
-        ['needs','Miete',95000],['needs','Lebensmittel',35000],['needs','Mobilität',12000],['needs','Versicherungen',10000],
-        ['wants','Freizeit',28000],['wants','Restaurants',22000],['wants','Abonnements',8000],['wants','Urlaub',30000],
+        ['needs','Miete',95000],['needs','Lebensmittel',35000],['needs','Mobilität',7000],['needs','Versicherungen',10000],
+        ['needs','Semestergebühren',30000,'semiannual'],
+        ['wants','Freizeit',28000],['wants','Restaurants',22000],['wants','Urlaub',30000],
+        ['wants','Streaming',2000,'monthly',subscriptions],['wants','Fitnessstudio',18000,'quarterly',subscriptions],
         ['savings','Rücklagen',50000],['savings','Notgroschen',18000]
-      ].map(([group,label,cents]) => ({group,label,cents}));
-      return {version:1,appearance:'system',current:b.id,budgets:[b]};
+      ].map(([group,label,cents,period='monthly',folder='']) => ({group,label,cents,period,folder}));
+      return {version:2,appearance:'system',current:b.id,budgets:[b]};
     }
     // Größte Nachkommareste erhalten zuerst je einen Cent. Bei Gleichstand zählt die Reihenfolge.
     function distribute(cents, ratios) {
@@ -622,12 +706,17 @@
     }
     function summarize(b) {
       const sums = {income:0, needs:0, wants:0, savings:0};
-      for (const e of b.entries) sums[e.group] += e.cents;
+      const subtotals = new Map();
+      for (const e of b.entries) {
+        const monthly=monthlyCents(e);
+        sums[e.group]+=monthly;
+        if (e.folder) subtotals.set(e.folder,(subtotals.get(e.folder)||0)+monthly);
+      }
       const {income,needs,wants,savings} = sums;
       const expenses = needs+wants;
       const planned = expenses+savings;
       const targets = distribute(income,b.ratios);
-      return {income,expenses,savings,planned,free:income-planned,annual:savings*12,
+      return {income,expenses,savings,planned,subtotals,free:income-planned,annual:savings*12,
         details:groups.map((key,i) => ({
           key,ratio:b.ratios[i],amount:sums[key],target:targets[i],rest:targets[i]-sums[key]
         }))};
@@ -638,7 +727,7 @@
         if (!condition) throw new Error('Ungültige Budgetdaten');
       };
       const isText = (s,max) => typeof s==='string' && s.length<=max && s.trim()===s && !/[\u0000-\u001f]/.test(s);
-      require(data?.version===1 && ['light','dark','system'].includes(data.appearance));
+      require([1,2].includes(data?.version) && ['light','dark','system'].includes(data.appearance));
       require(Array.isArray(data.budgets) && data.budgets.length);
       const ids = new Set(), names = new Set();
       const budgets = data.budgets.map(b => {
@@ -651,19 +740,37 @@
         require(Array.isArray(b.ratios) && b.ratios.length===3 && b.ratios.every(r => Number.isInteger(r) && r>=0 && r<=100));
         require(b.ratios.reduce((x,y) => x+y,0)===100);
         require(Array.isArray(b.entries));
+        // Alte Sicherungen enthalten ausschließlich monatliche Posten ohne Gruppe.
+        const legacy=data.version===1;
+        require(legacy || Array.isArray(b.folders));
+        const owners=new Map(), folderNames=new Set();
+        const folders=(legacy?[]:b.folders).map(({id,group,name}) => {
+          require(isText(id,64) && /^[a-z0-9]+$/i.test(id) && !owners.has(id));
+          require(groups.includes(group) && isText(name,50) && name.length>0);
+          const unique=group+':'+folderKey(name);
+          require(!folderNames.has(unique));
+          folderNames.add(unique);
+          owners.set(id,group);
+          return {id,group,name};
+        });
         const sums = [0,0];
-        const entries = b.entries.map(({group,label,cents}) => {
+        const entries = b.entries.map(item => {
+          const {group,label,cents}=item;
+          const period=legacy?'monthly':item.period, folder=legacy?'':item.folder;
           require(allGroups.includes(group) && isText(label,80) && label.length>0);
           require(Number.isSafeInteger(cents) && cents>=0 && cents<=MAX_CENTS);
+          require(typeof period==='string' && Object.hasOwn(periods,period));
+          require(group!=='income' || period==='monthly');
+          require(folder==='' || owners.get(folder)===group);
           const side = group==='income' ? 0 : 1;
-          sums[side]+=cents;
+          sums[side]+=monthlyCents({cents,period});
           require(sums[side]<=MAX_CENTS);
-          return {group,label,cents};
+          return {group,label,cents,period,folder};
         });
-        return {id:b.id,month:b.month,name:b.name,ratios:b.ratios,entries,example:b.example===true};
+        return {id:b.id,month:b.month,name:b.name,ratios:b.ratios,entries,folders,example:b.example===true};
       });
       require(ids.has(data.current));
-      return {version:1,appearance:data.appearance,current:data.current,budgets};
+      return {version:2,appearance:data.appearance,current:data.current,budgets};
     }
     let storageBlocked = false;
     function warn(message='') { $('#warning').textContent=message; }
@@ -770,6 +877,7 @@
       $('#balance').innerHTML=`<span><strong class="money ${free<0?'negative':'positive'}">${money(Math.abs(free))}</strong> ${free<0?'überplant':'verfügbar'}</span>
         <span><strong class="money">${money(planned)}</strong> verplant</span>`;
       $('#income-amounts').textContent=money(income);
+      for (const el of $$('[data-subtotal]')) el.textContent=money(result.subtotals.get(el.dataset.subtotal)||0);
       for (const {key,amount,target,rest} of result.details) {
         const fraction=target ? Math.min(1,amount/target) : amount ? 1 : 0;
         $('#'+key+'-amounts').innerHTML=`<span class="money">${money(amount)}</span> von <span class="money">${money(target)}</span>`;
@@ -780,12 +888,47 @@
         rem.title=income ? percent.format(amount*100/income)+' % des Einkommens' : 'Kein Einkommen';
       }
     }
+    function originalPayment(e) {
+      const label=periods[e.period].label;
+      return e.period==='monthly'?'':money(e.cents)+' '+label[0].toLowerCase()+label.slice(1);
+    }
     function entryRow(e,i) {
-      return `<button type="button" class="entry" data-index="${i}" aria-label="${escapeHTML(e.label)}, ${money(e.cents)}, bearbeiten">
+      const source=originalPayment(e), plan=money(monthlyCents(e));
+      return `<button type="button" class="entry" data-index="${i}">
         <span class="item-icon">${icon(entryIcon(e))}</span>
-        <span class="entry-label">${escapeHTML(e.label)}</span>
-        <span class="money">${money(e.cents)}</span>
-        <span class="more">${icon('more')}</span></button>`;
+        <span class="entry-label">${escapeHTML(e.label)} ${source?`<small>${source}</small>`:''}</span>
+        <span class="money">${plan} ${source?'<small>pro Monat</small>':''}</span>
+        <span class="more">${icon('more')}<span class="sr">Bearbeiten</span></span></button>`;
+    }
+    // Eine Gruppe ist eine Ansicht auf die Posten der jeweiligen Kategorie.
+    // Die Zwischensumme selbst ist kein zusätzlicher Posten.
+    function buckets(b,group) {
+      const map=new Map([['',[]]]);
+      const folders=b.folders.filter(f => f.group===group);
+      for (const f of folders) map.set(f.id,[]);
+      b.entries.forEach((e,i) => { if (e.group===group) map.get(e.folder).push(i); });
+      return [{folder:null,indices:map.get('')}, ...folders.map(folder => ({folder,indices:map.get(folder.id)}))];
+    }
+    function groupRows(key,{folder,indices}) {
+      const id=folder?.id||'';
+      let html=indices.map(i => editing?.index===i ? editor() : entryRow(current().entries[i],i)).join('');
+      if (editing?.index===-1 && editing.group===key && editing.folder===id) html+=editor();
+      if (!folder) return html;
+      const name=escapeHTML(folder.name), open=!collapsed.has('folder-'+id);
+      return `<div class="folder">
+        <div class="folder-head">
+          <button type="button" class="folder-toggle" data-fold="${id}" aria-controls="folder-${id}" aria-expanded="${open}">
+            <span class="item-icon">${icon('folder')}</span>
+            <span class="folder-name">${name}${icon('down','small')}</span>
+            <span class="money" data-subtotal="${id}" title="Monatssumme"></span><span class="sr">pro Monat</span>
+          </button>
+          <button type="button" class="circle" data-new="${key}" data-folder="${id}" title="Posten zur Gruppe hinzufügen" aria-label="Posten zu ${name} hinzufügen">${icon('plus')}</button>
+          <button type="button" class="circle" data-manage="${key}" data-folder="${id}" title="Gruppe bearbeiten" aria-label="Gruppe ${name} bearbeiten">${icon('pencil','small')}</button>
+        </div>
+        <div class="folder-items" id="folder-${id}" ${open?'':'hidden'}>
+          ${html || `<button class="link empty-group" data-new="${key}" data-folder="${id}">Ersten Posten hinzufügen</button>`}
+        </div>
+      </div>`;
     }
     function section(key) {
       const b=current(), income=key==='income', open=!collapsed.has(key);
@@ -799,9 +942,12 @@
         <span class="chevron">${icon(income?'x':'down')}</span>
       </button></h3>
       <div class="entry-list" id="${key}-list" ${open?'':'hidden'}>
-        ${b.entries.map((e,i) => e.group===key ? (editing?.index===i ? editor() : entryRow(e,i)) : '').join('')}
-        ${editing?.index===-1 && editing.group===key ? editor() :
-          `<button class="link add-inline" data-new="${key}" aria-label="${caption(key)} – ${titles[key]}"><span class="item-icon">${icon('plus')}</span>${caption(key)}</button>`}
+        ${buckets(b,key).map(bucket => groupRows(key,bucket)).join('')}
+        ${editing?.index===-1 && editing.group===key && !editing.folder ? '' :
+          `<div class="list-controls">
+            <button type="button" class="link add-inline" data-new="${key}" aria-label="${caption(key)} – ${titles[key]}"><span class="item-icon">${icon('plus')}</span>${caption(key)}</button>
+            ${income?'':`<button type="button" class="link add-folder" data-manage="${key}" aria-label="Neue Gruppe – ${titles[key]}">${icon('folderPlus')}Neue Gruppe</button>`}
+          </div>`}
       </div>`;
     }
     function render() {
@@ -823,33 +969,65 @@
     }
 
     // Änderungen in der Liste werden bis zum Speichern nur als Vorschau berechnet.
+    function folderOptions(group,selected) {
+      return `<option value="">Ohne Gruppe</option>`+
+        current().folders.filter(f => f.group===group).map(f =>
+          `<option value="${f.id}" ${f.id===selected?'selected':''}>${escapeHTML(f.name)}</option>`
+        ).join('')+'<option value="_new">+ Neue Gruppe …</option>';
+    }
     function editor() {
-      const {index,group}=editing;
+      const {index,group,folder}=editing;
       const item=current().entries[index];
       return `<form id="editor" class="editor" autocomplete="off" novalidate>
-        <input class="name-field" name="label" aria-label="Bezeichnung" placeholder="Bezeichnung" maxlength="80" required value="${item?escapeHTML(item.label):''}">
-        <select name="group" aria-label="Kategorie">${allGroups.map(g =>
-          `<option value="${g}" ${g===group?'selected':''}>${titles[g]}</option>`).join('')}</select>
-        <label class="with-unit"><input name="amount" inputmode="decimal" aria-label="Betrag in Euro" placeholder="0,00" required value="${item?decimal.format(item.cents/100):''}"><span class="unit">€</span></label>
+        <label class="name-field">Bezeichnung<input name="label" placeholder="Bezeichnung" maxlength="80" required value="${item?escapeHTML(item.label):''}"></label>
+        <label class="category-field">Kategorie<select name="group">${allGroups.map(g =>
+          `<option value="${g}" ${g===group?'selected':''}>${titles[g]}</option>`).join('')}</select></label>
+        <label class="folder-field">Gruppe<select name="folder">${folderOptions(group,folder)}</select></label>
+        <label class="new-folder-field" hidden>Gruppenname<input name="newFolder" maxlength="50" placeholder="z. B. Abonnements"></label>
+        <label class="price-field">Betrag<span class="with-unit"><input name="amount" id="entryAmount" inputmode="decimal" aria-label="Betrag in Euro" placeholder="0,00" required value="${item?decimal.format(item.cents/100):''}"><span class="unit">€</span></span></label>
+        <label class="period-field">Rhythmus<select name="period" id="entryPeriod">${Object.entries(periods).map(([key,p]) =>
+          `<option value="${key}" ${key===(item?.period||'monthly')?'selected':''}>${p.label}</option>`).join('')}</select></label>
+        <output class="monthly-preview" for="entryAmount entryPeriod" aria-live="polite"></output>
+        <div class="error" role="alert"></div>
         <div class="edit-controls">
           ${item?`<button type="button" class="circle negative" data-action="remove" aria-label="Posten löschen" title="Löschen">${icon('trash')}</button>`:''}
-          <button type="button" class="circle" data-action="cancel" aria-label="Abbrechen" title="Abbrechen">${icon('x')}</button>
-          <button type="submit" class="circle primary" aria-label="Speichern" title="Speichern">${icon('check')}</button>
-        </div><div class="error" role="alert"></div></form>`;
+          <button type="button" class="pill" data-action="cancel">Abbrechen</button>
+          <button type="submit" class="pill primary">${icon('check')}Speichern</button>
+        </div></form>`;
     }
-    function startEdit(group,index=-1) {
+    function startEdit(group,index=-1,folder='') {
       $('#toast').hidden=true;
-      editing={group,index,dirty:false};
+      editing={group,index,folder,newId:id(),dirty:false};
       collapsed.delete(group);
+      collapsed.delete('folder-'+folder);
       if (group==='income') incomeOpen=true;
       render();
-      const form=$('#editor');
-      form.addEventListener('input', () => {
-        editing.dirty=true;
-        form.querySelector('.error').textContent='';
-        form.querySelectorAll('[aria-invalid]').forEach(input=>input.removeAttribute('aria-invalid'));
+      const form=$('#editor'), fields=form.elements;
+      let activeGroup=group;
+      function preview(event) {
+        if (!editing || !form.isConnected) return;
+        if (event) {
+          editing.dirty=true;
+          form.querySelector('.error').textContent='';
+          form.querySelectorAll('[aria-invalid]').forEach(input=>input.removeAttribute('aria-invalid'));
+        }
+        if (activeGroup!==fields.group.value) {
+          activeGroup=fields.group.value;
+          fields.folder.innerHTML=folderOptions(activeGroup,folder);
+        }
+        const income=activeGroup==='income';
+        form.classList.toggle('income-editor',income);
+        form.querySelector('.new-folder-field').hidden=income || fields.folder.value!=='_new';
+        const cents=parseCents(fields.amount.value), period=fields.period.value;
+        const formula=periods[period].formula;
+        const hint=formula && cents!==null?`${money(cents)} ${formula}`:'Pro Monat';
+        form.querySelector('.monthly-preview').innerHTML=`<span>${hint}</span>
+          <strong>${cents===null?'–':money(monthlyCents({cents,period}))}${formula && cents!==null?' pro Monat':''}</strong>`;
         updateFigures(draft(false) || current());
-      });
+      }
+      form.addEventListener('input',preview);
+      form.addEventListener('change',event => { if (event.target.tagName==='SELECT') preview(event); });
+      preview();
       form.addEventListener('submit', event => {
         event.preventDefault();
         const b=draft(true);
@@ -857,6 +1035,7 @@
         const saved=editing.index<0?b.entries.length-1:editing.index;
         const target=b.entries[saved].group;
         collapsed.delete(target);
+        collapsed.delete('folder-'+b.entries[saved].folder);
         if (target==='income') incomeOpen=true;
         Object.assign(current(),b,{example:false});
         if (!commit()) return;
@@ -881,21 +1060,31 @@
       if (submit && (!label || label.length>80 || /[\u0000-\u001f]/.test(label))) return formError(form,fields.label,'Bitte gib eine Bezeichnung ein.');
       if (cents===null) return submit ? formError(form,fields.amount,'Bitte gib einen positiven Betrag oder 0 mit höchstens zwei Nachkommastellen ein, z. B. 1.250,50.') : null;
       const b=current(), entries=b.entries.slice();
-      entries[editing.index===-1 ? entries.length : editing.index]={group,label,cents};
-      const next={...b,entries};
+      const period=group==='income'?'monthly':fields.period.value;
+      let folder=group==='income'?'':fields.folder.value;
+      const folders=b.folders.slice();
+      if (folder==='_new') {
+        const name=fields.newFolder.value.trim();
+        if (submit && !validFolderName(form,fields.newFolder,group)) return null;
+        folder=editing.newId;
+        folders.push({id:folder,group,name});
+      }
+      entries[editing.index===-1 ? entries.length : editing.index]={group,label,cents,period,folder};
+      const next={...b,entries,folders};
       const sums=summarize(next);
       if (Math.max(sums.income,sums.planned)>MAX_CENTS)
         return submit ? formError(form,fields.amount,'Die Monatssumme darf '+money(MAX_CENTS)+' nicht überschreiten.') : null;
       return next;
     }
     function cancelEdit(focus=true) {
-      const {group,index}=editing;
+      const {group,index,folder}=editing;
       editing=null;
       render();
-      if (focus) focusOn(index<0 ? $(`.add-inline[data-new="${group}"]`) : $(`[data-index="${index}"]`));
+      if (focus) focusOn(index>=0 ? $(`[data-index="${index}"]`) : addButton(group,folder));
     }
+    const addButton=(group,folder) => folder ? $(`[data-new="${group}"][data-folder="${folder}"]`) : $(`.add-inline[data-new="${group}"]`);
     function removeEntry() {
-      const {index,group}=editing, b=current();
+      const {index,group,folder}=editing, b=current();
       const before=b.example;
       const [old]=b.entries.splice(index,1);
       b.example=false;
@@ -905,7 +1094,7 @@
         commit('Posten wiederhergestellt');
         focusOn($(`[data-index="${index}"]`));
       });
-      focusOn($(`.add-inline[data-new="${group}"]`));
+      focusOn(addButton(group,folder));
     }
     function toggleSection(group) {
       if (group==='income') {
@@ -944,6 +1133,79 @@
         <button class="pill" data-action="close">Abbrechen</button>
         <button id="confirm" class="pill ${danger?'destructive':'primary'}">${label}</button></div>`);
       $('#confirm').onclick=callback;
+    }
+    function validFolderName(form,field,group,skipId) {
+      const name=field.value.trim();
+      if (!name || name.length>50 || /[\u0000-\u001f]/.test(name))
+        return formError(form,field,'Bitte gib einen Gruppennamen mit bis zu 50 Zeichen ein.');
+      if (current().folders.some(f => f.group===group && f.id!==skipId && folderKey(f.name)===folderKey(name)))
+        return formError(form,field,'Diese Gruppe gibt es in der Kategorie bereits.');
+      return true;
+    }
+    function folderForm(group,folderId) {
+      const b=current(), folder=b.folders.find(f=>f.id===folderId);
+      const names=new Map(b.folders.map(f=>[f.id,f.name]));
+      const choices=b.entries.map((e,i) => {
+        if (e.group!==group) return '';
+        const selected=folder && e.folder===folder.id;
+        const origin=e.folder && !selected ? `<small>Aus „${escapeHTML(names.get(e.folder))}“</small>` : '';
+        return `<label class="member">
+          <input type="checkbox" name="member" value="${i}" ${selected?'checked':''}>
+          <span>${escapeHTML(e.label)}${origin}</span>
+          <span class="money">${money(monthlyCents(e))}</span>
+        </label>`;
+      }).join('');
+      show(folder?'Gruppe bearbeiten':'Neue Gruppe',`<form id="folderForm" autocomplete="off" novalidate>
+        <label>Gruppenname<input name="folderName" required maxlength="50" value="${escapeHTML(folder?.name||'')}" placeholder="z. B. Abonnements"></label>
+        <div class="error" role="alert"></div>
+        ${choices?`<fieldset class="members"><legend>Posten aus „${titles[group]}“ zuordnen</legend>
+          <div class="rows">${choices}</div></fieldset>
+          <div class="selection-sum">Pro Monat <output id="selectedTotal" class="money"></output></div>`
+          :`<p>Du kannst später Posten aus „${titles[group]}“ hinzufügen.</p>`}
+        <div class="dialog-footer">
+          ${folder?`<button type="button" class="link negative" id="ungroup">Gruppe auflösen</button>`:
+            '<button type="button" class="pill" data-action="close">Abbrechen</button>'}
+          <button type="submit" class="pill primary">${folder?'Speichern':'Gruppe erstellen'}</button>
+        </div></form>`);
+      const form=$('#folderForm'), field=form.elements.folderName;
+      const members=$$('#folderForm [name=member]');
+      function subtotal() {
+        if (choices) $('#selectedTotal').textContent=money(members.reduce((sum,box) =>
+          sum+(box.checked ? monthlyCents(b.entries[+box.value]) : 0),0));
+      }
+      subtotal();
+      form.oninput=() => {
+        field.removeAttribute('aria-invalid');
+        form.querySelector('.error').textContent='';
+        subtotal();
+      };
+      form.onsubmit=event => {
+        event.preventDefault();
+        if (!validFolderName(form,field,group,folderId)) return;
+        const name=field.value.trim(), key=folderId||id();
+        if (folder) folder.name=name;
+        else b.folders.push({id:key,group,name});
+        for (const box of members) {
+          const item=b.entries[+box.value];
+          if (box.checked) item.folder=key;
+          else if (item.folder===key) item.folder='';
+        }
+        b.example=false;
+        collapsed.delete('folder-'+key);
+        if (commit(folder?'Gruppe gespeichert':'Gruppe erstellt')) focusOn($(`[data-fold="${key}"]`));
+      };
+      if (folder) $('#ungroup').onclick=() => {
+        confirmation('Gruppe auflösen?',`Alle Posten aus „${folder.name}“ bleiben mit ihren Beträgen und Rhythmen unter „${titles[group]}“ erhalten.`,'Auflösen',() => {
+          b.entries.forEach(e => { if (e.folder===folderId) e.folder=''; });
+          b.folders=b.folders.filter(f => f.id!==folderId);
+          b.example=false;
+          collapsed.delete('folder-'+folderId);
+          commit('Gruppe aufgelöst');
+          focusOn($(`[data-toggle="${group}"]`));
+        });
+      };
+      field.focus();
+      field.select();
     }
     function segments(label,values,selected) {
       return `<div class="segmented" role="group" aria-label="${label}">${values.map(([key,text]) =>
@@ -1016,7 +1278,7 @@
         <label>Monat<input type="month" name="month" min="1000-01" max="9999-12" value="${month}" placeholder="JJJJ-MM" required></label>
         <label>Name (optional)<input name="budgetName" placeholder="${monthTitle(month)}" value="${escapeHTML(suggested)}" maxlength="50"></label>
         ${renaming?'':segments('Inhalt',[['empty','Leer starten'],['copy','Posten übernehmen']],copy?'copy':'empty')}
-        <p id="copyHint" ${copy?'':'hidden'}>Einnahmen, Posten und Aufteilung aus „${escapeHTML(longName(b))}“ werden kopiert.</p>
+        <p id="copyHint" ${copy?'':'hidden'}>Einnahmen, Posten, Gruppen und Aufteilung aus „${escapeHTML(longName(b))}“ werden kopiert.</p>
         <div class="error" role="alert"></div>
         <div class="dialog-footer"><button type="button" class="pill" data-action="close">Abbrechen</button>
         <button type="submit" class="pill primary">${renaming?'Speichern':'Budget erstellen'}</button></div>
@@ -1045,6 +1307,7 @@
         next.name=name;
         if (copy) {
           next.entries=b.entries.map(e => ({...e}));
+          next.folders=b.folders.map(f => ({...f}));
           next.ratios=b.ratios.slice();
         }
         state.budgets.push(next);
@@ -1053,9 +1316,9 @@
     }
     function resetBudget() {
       const b=current();
-      confirmation('Budget zurücksetzen?',`Alle Einnahmen und Posten in „${longName(b)}“ werden entfernt. Die Aufteilung wird auf 50/30/20 zurückgesetzt. Andere Budgets bleiben erhalten.`,'Zurücksetzen',() => {
+      confirmation('Budget zurücksetzen?',`Alle Einnahmen, Posten und Gruppen in „${longName(b)}“ werden entfernt. Die Aufteilung wird auf 50/30/20 zurückgesetzt. Andere Budgets bleiben erhalten.`,'Zurücksetzen',() => {
         const old={...b};
-        Object.assign(b,{entries:[],ratios:[50,30,20],example:false});
+        Object.assign(b,{entries:[],folders:[],ratios:[50,30,20],example:false});
         collapsed.clear();
         incomeOpen=true;
         commit('Budget zurückgesetzt',() => { Object.assign(b,old); commit('Budget wiederhergestellt'); });
@@ -1152,10 +1415,16 @@
             <td>${money(amount)}</td><td class="${rest<0?'negative':''}">${money(rest)}</td><td>${actualShare(amount,summary.income)}</td></tr>`
           ).join('')}</tbody></table></div>
         ${allGroups.map(group => {
-          const items=b.entries.filter(e=>e.group===group);
-          return `<h2>${titles[group]}</h2><table><tbody>${items.map(e =>
-            `<tr><td>${escapeHTML(e.label)}</td><td class="money">${money(e.cents)}</td></tr>`
-          ).join('') || '<tr><td>Keine Posten</td></tr>'}</tbody></table>`;
+          const rows=buckets(b,group).map(({folder,indices}) => {
+            const heading=folder?`<tr class="print-group"><th>${escapeHTML(folder.name)} · Zwischensumme</th>
+              <th>${money(summary.subtotals.get(folder.id)||0)}</th></tr>`:'';
+            return heading+indices.map(i => {
+              const e=b.entries[i], source=originalPayment(e);
+              return `<tr><td class="${folder?'print-member':''}">${escapeHTML(e.label)}${source?` · ${source}`:''}</td>
+                <td class="money">${money(monthlyCents(e))}</td></tr>`;
+            }).join('');
+          }).join('');
+          return `<h2>${titles[group]} <small>pro Monat</small></h2><table><tbody>${rows || '<tr><td>Keine Posten</td></tr>'}</tbody></table>`;
         }).join('')}`;
     }
     window.addEventListener('beforeprint',renderPrint);
@@ -1238,8 +1507,19 @@
       if (d.action) actions[d.action]();
       else if (d.toggle) toggleSection(d.toggle);
       else if (d.budget) activate(d.budget);
-      else if (d.new) startEdit(d.new);
-      else if (d.index!==undefined) startEdit(current().entries[+d.index].group,+d.index);
+      else if (d.manage) folderForm(d.manage,d.folder);
+      else if (d.fold) {
+        const key='folder-'+d.fold;
+        const closing=!collapsed.has(key);
+        if (closing) collapsed.add(key); else collapsed.delete(key);
+        $(`[data-fold="${d.fold}"]`).setAttribute('aria-expanded',!closing);
+        $('#'+key).hidden=closing;
+      }
+      else if (d.new) startEdit(d.new,-1,d.folder||'');
+      else if (d.index!==undefined) {
+        const entry=current().entries[+d.index];
+        startEdit(entry.group,+d.index,entry.folder);
+      }
     });
     document.addEventListener('keydown',event => {
       if (dialog.open) return;
